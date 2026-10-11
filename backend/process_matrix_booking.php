@@ -29,8 +29,8 @@ try {
     $conn->beginTransaction();
 
     $insertQuery = "
-        INSERT INTO bookings (customer_id, court_id, booking_date, start_time, end_time, total_price) 
-        VALUES (:customer_id, :court_id, :date, :start_time, :end_time, :price)
+        INSERT INTO bookings (customer_id, court_id, booking_date, start_time, end_time, total_price, status) 
+        VALUES (:customer_id, :court_id, :date, :start_time, :end_time, :price, 'confirmed')
     ";
     $insertStmt = $conn->prepare($insertQuery);
 
