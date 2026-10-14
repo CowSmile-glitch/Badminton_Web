@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Owner Schedule - CourtBooker</title>
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Core & Page CSS -->
+    <link rel="stylesheet" href="css/index.css">
+    <link rel="stylesheet" href="css/venue_schedule.css">
+</head>
+<body style="background-color: #f8f9fa;">
+
+    <!-- UNIVERSAL NAVBAR -->
+    <header class="navbar">
+        <div class="logo">
+            <a href="index.html" style="text-decoration: none;">
+                <img src="asset/images/logo_system.jpg" alt="CourtBooker Logo" class="navbar-logo"> 
+            </a>
+        </div>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="dashboard.html">Courts</a></li>
+                <li><a href="venues.html">Find Courts</a></li>
+                <li><a href="favorites.html">Favorites</a></li>
+            </ul>
+        </nav>
+        <div class="nav-buttons" id="nav-auth-section">
+            <div class="user-profile-dropdown" id="userProfile" style="display: inline-block;">
+                <div class="user-info" id="userDropdownBtn">
+                    <img src="" alt="Avatar" id="userAvatar" class="avatar-img">
+                    <span id="userNameDisplay">Owner</span>
+                    <i class="fa-solid fa-chevron-down"></i>
+                </div>
+                
+                <!-- User Avatar Dropdown Menu -->
+                <div class="dropdown-menu" id="userDropdown">
+                    <a href="profile.html" class="dropdown-item">
+                        <i class="fa-regular fa-user"></i>
+                        <span>My Profile</span>
+                    </a>
+                    <a href="my_venue.html" class="dropdown-item">
+                        <i class="fa-solid fa-house-chimney"></i>
+                        <span>My Center</span>
+                    </a>
+                    
+                    <!-- NEW LINK: Court Schedule for Owners -->
+                    <a href="venue_schedule.html" class="dropdown-item">
+                        <i class="fa-solid fa-calendar-days"></i>
+                        <span>Court Schedule</span>
+                    </a>
+                    
+                    <a href="my_bookings.html" class="dropdown-item">
+                        <i class="fa-regular fa-calendar-check"></i>
+                        <span>My Bookings</span>
+                    </a>
+                    <div class="dropdown-divider"></div>
+                    <a href="../backend/logout.php" class="dropdown-item logout-btn">
+                        <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                        <span>Logout</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT SECTION -->
+    <main class="owner-schedule-container">
+        
+        <div class="schedule-header">
+            <h2><i class="fa-solid fa-chart-gantt"></i> Daily Court Schedule</h2>
+            <div class="date-picker-group">
+                <label for="scheduleDate">Select Date:</label>
+                <input type="date" id="scheduleDate">
+            </div>
+        </div>
+
+        <!-- Legend Area -->
+        <div class="schedule-legend">
+            <div class="legend-item">
+                <div class="legend-box legend-available"></div>
+                <span>Available</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-box legend-booked"></div>
+                <span>Booked</span>
+            </div>
+            <!-- ADDED: Closed legend -->
+            <div class="legend-item">
+                <div class="legend-box legend-closed"></div>
+                <span>Closed</span>
+            </div>
+        </div>
+
+        <!-- Matrix Render Area -->
+        <div id="scheduleTableContainer">
+            <!-- JavaScript will inject the table matrix here -->
+        </div>
+
+    </main>
+
+    <!-- JavaScript Files -->
+    <script src="js/index.js"></script>
+    <script src="js/venue_schedule.js"></script>
+</body>
+</html>

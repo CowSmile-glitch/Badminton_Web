@@ -15,13 +15,14 @@ document.addEventListener("DOMContentLoaded", function() {
     dateInput.min = today;
     dateInput.value = today;
 
-    // 2. Generate time labels from 07:00 to 23:00 (30-min intervals)
+    // 2. Generate time labels from 07:00 up to 24:00 (30-min intervals)
     const timeLabels = [];
     for (let h = 7; h <= 23; h++) {
         const hour = (h < 10 ? '0' : '') + h;
         timeLabels.push(`${hour}:00`);
-        if (h !== 23) timeLabels.push(`${hour}:30`);
+        timeLabels.push(`${hour}:30`);
     }
+    timeLabels.push('24:00'); // Final midnight boundary
 
     // 3. Fetch schedule data from the PHP API
     function fetchSchedule(date) {
@@ -57,19 +58,30 @@ document.addEventListener("DOMContentLoaded", function() {
             // Calculate price per 30 mins (Half of the hourly rate)
             const pricePerSlot = parseFloat(court.price_per_hour) / 2;
 
-            timeLabels.forEach((time, index) => {
-                // Skip the last element (23:00) as it is an end-time, not a start-time slot
-                if (index === timeLabels.length - 1) return; 
+            // Extract operating hours (Fallback to 00:00 and 24:00 if not available)
+            const openTime = court.opening_time ? court.opening_time.substring(0, 5) : '00:00';
+            const closeTime = court.closing_time ? court.closing_time.substring(0, 5) : '24:00';
 
+            // Iterate over ALL time labels without skipping the last one
+            timeLabels.forEach((time) => {
                 const slotId = `${court.court_id}_${time}`;
                 const [h, m] = time.split(':').map(Number);
                 const slotMinutes = h * 60 + m;
                 
                 let statusClass = 'slot available';
-                if (bookedSlots.includes(slotId)) {
-                    statusClass = 'slot booked';
+                
+                // VALIDATION: Check if slot is outside operating hours
+                const isOutsideOperatingHours = (time < openTime) || (time >= closeTime);
+
+                // ==========================================================
+                // FIXED: Generate a locked cell for 24:00 to fill the table correctly
+                // ==========================================================
+                if (time === '24:00' || isOutsideOperatingHours) {
+                    statusClass = 'slot locked'; // Lock slots outside of business hours AND the 24:00 boundary
+                } else if (bookedSlots.includes(slotId)) {
+                    statusClass = 'slot booked'; // Lock slots already reserved
                 } else if (isToday && slotMinutes <= currentMinutes) {
-                    statusClass = 'slot locked'; // Lock past times
+                    statusClass = 'slot locked'; // Lock past slots for today
                 }
 
                 html += `<td class="${statusClass}" 
@@ -85,7 +97,6 @@ document.addEventListener("DOMContentLoaded", function() {
         html += '</tbody>';
         scheduleTable.innerHTML = html;
 
-        // Variable to track the last clicked slot for range selection logic
         let lastClickedSlot = null;
 
         // 5. Attach click events to available slots with Range Selection logic
@@ -96,7 +107,6 @@ document.addEventListener("DOMContentLoaded", function() {
                 const price = parseFloat(this.dataset.price);
                 const courtName = this.dataset.courtName;
 
-                // Get all slots in the current row to find indices
                 const courtRow = this.closest('tr');
                 const allCourtSlots = Array.from(courtRow.querySelectorAll('td.slot'));
                 const currentIndex = allCourtSlots.indexOf(this);
@@ -104,12 +114,10 @@ document.addEventListener("DOMContentLoaded", function() {
                 const isSelecting = !this.classList.contains('selected');
 
                 if (isSelecting) {
-                    // Check if we can perform a range selection (filling the gap between 2 clicks)
                     if (lastClickedSlot && lastClickedSlot.courtId === courtId && lastClickedSlot.isSelecting) {
                         const startIdx = Math.min(lastClickedSlot.index, currentIndex);
                         const endIdx = Math.max(lastClickedSlot.index, currentIndex);
                         
-                        // Check if there are any booked or locked slots in the middle of the range
                         let canSelectRange = true;
                         for (let i = startIdx; i <= endIdx; i++) {
                             if (allCourtSlots[i].classList.contains('booked') || allCourtSlots[i].classList.contains('locked')) {
@@ -119,7 +127,6 @@ document.addEventListener("DOMContentLoaded", function() {
                         }
 
                         if (canSelectRange) {
-                            // Select all slots in the range automatically
                             for (let i = startIdx; i <= endIdx; i++) {
                                 const slotCell = allCourtSlots[i];
                                 if (!slotCell.classList.contains('selected')) {
@@ -133,24 +140,18 @@ document.addEventListener("DOMContentLoaded", function() {
                                 }
                             }
                         } else {
-                            // If range is blocked by booked slots, just select the single clicked slot normally
                             this.classList.add('selected');
                             selectedSlots.push({ courtId, courtName, time, price });
                         }
                     } else {
-                        // Normal single select (First click)
                         this.classList.add('selected');
                         selectedSlots.push({ courtId, courtName, time, price });
                     }
                     
-                    // Update last clicked status
                     lastClickedSlot = { courtId: courtId, index: currentIndex, isSelecting: true };
                 } else {
-                    // Deselecting a slot
                     this.classList.remove('selected');
                     selectedSlots = selectedSlots.filter(s => !(s.courtId === courtId && s.time === time));
-                    
-                    // Reset range tracking to avoid weird behavior after deselection
                     lastClickedSlot = { courtId: courtId, index: currentIndex, isSelecting: false };
                 }
 
@@ -159,7 +160,7 @@ document.addEventListener("DOMContentLoaded", function() {
         });
     }
 
-    // 6. Update the checkout summary UI (NEW: GROUPING LOGIC ADDED)
+    // 6. Update the checkout summary UI (GROUPING LOGIC)
     function updateSummary() {
         let totalPrice = 0;
         summaryList.innerHTML = '';
@@ -167,14 +168,11 @@ document.addEventListener("DOMContentLoaded", function() {
         if (selectedSlots.length === 0) {
             summaryList.innerHTML = '<li>No slots selected</li>';
             summaryPrice.textContent = '0';
-            summaryDuration.textContent = '0 hours'; // Reset duration
+            summaryDuration.textContent = '0 hours';
             btnConfirm.disabled = true;
             return;
         }
-
-        // --- NEW LOGIC: Group continuous time slots ---
         
-        // Step 1: Group selected slots by courtId (in case user books multiple courts)
         const courtsMap = {};
         selectedSlots.forEach(slot => {
             if (!courtsMap[slot.courtId]) {
@@ -184,13 +182,11 @@ document.addEventListener("DOMContentLoaded", function() {
             totalPrice += slot.price;
         });
 
-        // Helper function to convert "HH:MM" to minutes for easy comparison
         const getMinutes = (timeStr) => {
             const [h, m] = timeStr.split(':').map(Number);
             return h * 60 + m;
         };
 
-        // Helper function to calculate the end time (adds 30 mins to a slot's start time)
         const getEndTime = (timeStr) => {
             const [h, m] = timeStr.split(':').map(Number);
             let endM = m + 30;
@@ -202,11 +198,9 @@ document.addEventListener("DOMContentLoaded", function() {
             return `${endH.toString().padStart(2, '0')}:${endM.toString().padStart(2, '0')}`;
         };
 
-        // Step 2: Find continuous blocks for each court
         for (const courtId in courtsMap) {
             const courtData = courtsMap[courtId];
             
-            // Sort slots chronologically
             courtData.slots.sort((a, b) => getMinutes(a.time) - getMinutes(b.time));
 
             let currentBlock = null;
@@ -215,7 +209,6 @@ document.addEventListener("DOMContentLoaded", function() {
                 const slotMins = getMinutes(slot.time);
 
                 if (!currentBlock) {
-                    // Start a new block
                     currentBlock = {
                         startTime: slot.time,
                         lastSlotTime: slot.time,
@@ -223,19 +216,16 @@ document.addEventListener("DOMContentLoaded", function() {
                     };
                 } else {
                     const prevMins = getMinutes(currentBlock.lastSlotTime);
-                    // Check if continuous (difference is exactly 30 minutes)
                     if (slotMins === prevMins + 30) {
                         currentBlock.lastSlotTime = slot.time;
                         currentBlock.price += slot.price;
                     } else {
-                        // Gap detected, render the previous block
                         const endTime = getEndTime(currentBlock.lastSlotTime);
                         const li = document.createElement('li');
-                        li.style.marginBottom = "8px"; // add some spacing
+                        li.style.marginBottom = "8px"; 
                         li.innerHTML = `<strong>${courtData.courtName}</strong>: ${currentBlock.startTime} - ${endTime} <em>(${currentBlock.price.toLocaleString('vi-VN')} VND)</em>`;
                         summaryList.appendChild(li);
 
-                        // Start a new block for the current slot
                         currentBlock = {
                             startTime: slot.time,
                             lastSlotTime: slot.time,
@@ -244,7 +234,6 @@ document.addEventListener("DOMContentLoaded", function() {
                     }
                 }
 
-                // If it's the last slot in the array, render the final block
                 if (index === courtData.slots.length - 1) {
                     const endTime = getEndTime(currentBlock.lastSlotTime);
                     const li = document.createElement('li');
@@ -254,13 +243,10 @@ document.addEventListener("DOMContentLoaded", function() {
                 }
             });
         }
-        // ----------------------------------------------
 
-        // Calculate total hours (Each slot is 30 minutes, or 0.5 hours)
         const totalHours = selectedSlots.length * 0.5;
         const hourText = totalHours === 1 ? 'hour' : 'hours';
 
-        // Update the DOM
         summaryDuration.textContent = `${totalHours} ${hourText}`;
         summaryPrice.textContent = totalPrice.toLocaleString('vi-VN');
         btnConfirm.disabled = false;
@@ -285,7 +271,7 @@ document.addEventListener("DOMContentLoaded", function() {
         .then(data => {
             if (data.status === 'success') {
                 alert('Booking Confirmed successfully!');
-                fetchSchedule(dateInput.value); // Refresh matrix immediately
+                window.location.href = 'my_bookings.html';
             } else {
                 alert(data.message);
                 this.innerHTML = 'CONFIRM BOOKING';
@@ -300,7 +286,6 @@ document.addEventListener("DOMContentLoaded", function() {
         });
     });
 
-    // 8. Event listener for date change
     dateInput.addEventListener('change', (e) => fetchSchedule(e.target.value));
     
     // Initial fetch on page load

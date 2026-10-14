@@ -1,0 +1,141 @@
+/* ================= OWNER VENUE SCHEDULE STYLES ================= */
+
+/* Main container layout - Expanded to 98% width to fit all time slots without scrolling */
+.owner-schedule-container {
+    max-width: 98%; /* Removed the 1200px limit and set to 98% of the screen */
+    margin: 40px auto;
+    padding: 30px;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+/* Header section styling */
+.schedule-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #f0f2f5;
+}
+
+.schedule-header h2 {
+    color: #1a202c;
+    font-size: 24px;
+    margin: 0;
+}
+
+/* Date picker group styling */
+.date-picker-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.date-picker-group label {
+    font-weight: 600;
+    color: #4a5568;
+}
+
+.date-picker-group input {
+    padding: 10px 15px;
+    border: 1px solid #cbd5e0;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 15px;
+    outline: none;
+}
+
+/* Legend area styling */
+.schedule-legend {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 20px;
+    padding: 15px;
+    background: #f8fafc;
+    border-radius: 8px;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #333;
+}
+
+.legend-box {
+    width: 20px;
+    height: 20px;
+    border-radius: 4px;
+}
+
+.legend-available { background-color: #ffffff; border: 1px solid #cbd5e0; }
+.legend-booked { background-color: #ef4444; }
+
+/* Responsive table wrapper */
+.table-responsive {
+    overflow-x: auto; /* Keeps scroll only if the screen is extremely small */
+}
+
+/* Matrix table styling */
+.owner-matrix-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 1000px;
+}
+
+/* Adjusted padding and font size to comfortably fit all columns on standard screens */
+.owner-matrix-table th, 
+.owner-matrix-table td {
+    border: 1px solid #e2e8f0;
+    padding: 8px 4px; /* Reduced padding slightly to ensure all times fit nicely */
+    text-align: center;
+    font-size: 12px; /* Slightly reduced font size for better fit */
+}
+
+.owner-matrix-table th {
+    background-color: #f1f5f9;
+    color: #475569;
+    font-weight: 600;
+}
+
+.court-row-header {
+    background-color: #f8fafc;
+    font-weight: bold;
+    color: #1e293b;
+    text-align: left !important;
+    white-space: nowrap;
+    padding-left: 15px !important;
+}
+
+/* Cell status transition */
+.slot-cell {
+    transition: 0.2s;
+}
+
+/* Available slot styling */
+.slot-available {
+    background-color: #ffffff;
+}
+
+/* Booked slot styling */
+.slot-booked {
+    background-color: #ef4444;
+    color: white;
+    font-weight: bold;
+    cursor: not-allowed;
+}
+
+/* Styling for slots outside of operating hours */
+.slot-closed {
+    background-color: #cbd5e0; /* Gray color to indicate closed hours */
+    cursor: not-allowed;
+}
+
+/* Legend item for closed hours */
+.legend-closed { 
+    background-color: #cbd5e0; 
+}
