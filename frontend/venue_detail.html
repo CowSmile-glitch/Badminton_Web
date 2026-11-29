@@ -7,14 +7,11 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
-    <!-- Core CSS -->
     <link rel="stylesheet" href="css/index.css">
-    <!-- Matrix Booking CSS -->
     <link rel="stylesheet" href="css/matrix_booking.css">
 </head>
 <body>
 
-    <!-- NAVBAR (Keep your existing navbar here) -->
     <header class="navbar">
         <div class="logo">
             <a href="index.html" style="text-decoration: none;">
@@ -24,6 +21,7 @@
         <nav>
             <ul class="nav-links">
                 <li><a href="index.html">Home</a></li>
+                <li><a href="map.html">Map</a></li>
                 <li><a href="dashboard.html">Courts</a></li>
                 <li><a href="venues.html">Find Courts</a></li>
                 <li><a href="favorites.html">Favorites</a></li>
@@ -41,15 +39,12 @@
                     <i class="fa-solid fa-chevron-down"></i>
                 </div>
                 
-                <!-- User Avatar Dropdown Menu -->
                     <div class="dropdown-menu" id="userDropdown">
-                        <!-- Profile Link -->
                         <a href="profile.html" class="dropdown-item">
                             <i class="fa-regular fa-user"></i>
                             <span>My Profile</span>
                         </a>
                         
-                        <!-- Vendor Center Link -->
                         <a href="my_venue.html" class="dropdown-item">
                             <i class="fa-solid fa-house-chimney"></i>
                             <span>My Center</span>
@@ -59,17 +54,18 @@
                             <i class="fa-solid fa-calendar-days"></i>
                             <span>Court Schedule</span>
                         </a>
+                        <a href="owner_statistics.html" class="dropdown-item">
+                            <i class="fa-solid fa-chart-column"></i>
+                            <span>Statistics</span>
+                        </a>
                         
-                        <!-- Booking History Link -->
                         <a href="my_bookings.html" class="dropdown-item">
                             <i class="fa-regular fa-calendar-check"></i>
                             <span>My Bookings</span>
                         </a>
                         
-                        <!-- Visual Divider -->
                         <div class="dropdown-divider"></div>
                         
-                        <!-- Logout Button -->
                         <a href="../backend/logout.php" class="dropdown-item logout-btn">
                             <i class="fa-solid fa-arrow-right-from-bracket"></i>
                             <span>Logout</span>
@@ -79,19 +75,16 @@
         </div>
     </header>
 
-    <!-- MAIN BOOKING MATRIX SECTION -->
     <main class="booking-container" style="max-width: 98%; margin: 30px auto 40px; padding: 30px; background: #fff; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.05);">
         <h2 style="margin-bottom: 10px;">Reserve Your Court</h2>
         <p style="color: #666; margin-bottom: 25px;">Select a date and click on the available slots to book.</p>
 
         <div class="matrix-wrapper">
-            <!-- 1. Date Picker -->
             <div class="date-picker-section" style="margin-bottom: 20px;">
                 <label for="bookingDate" style="font-weight: 600; margin-right: 15px;">Select Date: </label>
                 <input type="date" id="bookingDate" style="padding: 8px 15px; border: 1px solid #ccc; border-radius: 5px;">
             </div>
 
-            <!-- 2. The Legend Bar -->
             <div class="schedule-legend">
                 <div class="legend-item"><div class="box box-available"></div> Available</div>
                 <div class="legend-item"><div class="box box-booked"></div> Booked</div>
@@ -100,14 +93,12 @@
                 <div class="legend-notice">Note: For fixed monthly bookings, please contact the admin.</div>
             </div>
 
-            <!-- 3. The Scrollable Matrix Table -->
             <div class="schedule-table-container">
                 <table class="schedule-table" id="scheduleTable">
                     <tbody><tr><td style="padding: 20px;">Loading schedule...</td></tr></tbody>
                 </table>
             </div>
 
-           <!-- 4. Checkout Summary -->
            <div class="booking-summary" style="margin-top: 25px; padding: 20px; background: #f8f9fa; border-radius: 8px; border-left: 4px solid #00c853;">
             <h4 style="margin-bottom: 15px;">Booking Summary</h4>
             
@@ -115,7 +106,6 @@
                 <li>No slots selected</li>
             </ul>
             
-            <!-- Added: Total Duration Display -->
             <div style="font-size: 16px; font-weight: 600; color: #333; margin-bottom: 5px;">
                 Total Duration: <span id="summaryDuration">0 hours</span>
             </div>
@@ -131,7 +121,6 @@
         </div>
     </main>
 
-    <!-- JavaScript Files -->
      <script src="js/index.js"></script>
     <script src="js/booking.js"></script>
 </body>

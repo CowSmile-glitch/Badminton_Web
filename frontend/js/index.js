@@ -15,7 +15,37 @@ document.addEventListener("DOMContentLoaded", function() {
     }
 
     // =========================================================
-    // 2. SESSION CHECK & USER PROFILE (For index.html)
+    // 2. OWNER-ONLY MENU VISIBILITY HELPER
+    // =========================================================
+    const courtsLinks = document.querySelectorAll('.nav-links a[href*="dashboard.html"]');
+    const ownerDropdownLinks = document.querySelectorAll(
+        '#userDropdown a[href*="my_venue.html"], #userDropdown a[href*="venue_schedule.html"], #userDropdown a[href*="owner_statistics.html"]'
+    );
+    function setOwnerMenuVisibility(isOwner) {
+        courtsLinks.forEach(link => {
+            const listItem = link.closest('li') || link;
+            if (isOwner) {
+                listItem.style.removeProperty('display');
+            } else {
+                listItem.style.setProperty('display', 'none', 'important');
+            }
+        });
+
+        ownerDropdownLinks.forEach(link => {
+            if (isOwner) {
+                link.style.setProperty('display', 'flex', 'important');
+            } else {
+                link.style.setProperty('display', 'none', 'important');
+            }
+        });
+        
+    }
+
+    // Hide owner-only menu items by default until session role is verified
+    setOwnerMenuVisibility(false);
+
+    // =========================================================
+    // 3. SESSION CHECK & USER PROFILE (For index.html)
     // =========================================================
     const userProfile = document.getElementById('userProfile');
     if (userProfile) {
@@ -28,6 +58,10 @@ document.addEventListener("DOMContentLoaded", function() {
                 const userNameDisplay = document.getElementById('userNameDisplay');
                 const userAvatar = document.getElementById('userAvatar');
                 const dashboardLink = document.getElementById('dashboardLink');
+
+                // Show Courts, My Center, and Court Schedule only for Owners (role_id = 2)
+                const isOwner = Boolean(data.is_logged_in && Number(data.role_id) === 2);
+                setOwnerMenuVisibility(isOwner);
 
                 if (data.is_logged_in) {
                     if (btnLogin) btnLogin.style.display = 'none';
@@ -52,7 +86,10 @@ document.addEventListener("DOMContentLoaded", function() {
                     }
                 }
             })
-            .catch(error => console.error('Error fetching session data:', error));
+            .catch(error => {
+                console.error('Error fetching session data:', error);
+                setOwnerMenuVisibility(false);
+            });
 
         // Select the exact IDs from your HTML structure
         const profileBtn = document.getElementById("userDropdownBtn");

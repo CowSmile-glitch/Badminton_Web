@@ -4,17 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Find Venues - CourtBooker</title>
-    <!-- Fonts & Icons -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
-    <!-- Core & Page CSS -->
     <link rel="stylesheet" href="css/index.css"> 
     <link rel="stylesheet" href="css/venues_list.css"> 
 </head>
 <body>
 
-    <!-- UNIVERSAL NAVBAR -->
     <header class="navbar">
         <div class="logo">
             <a href="index.html" style="text-decoration: none;">
@@ -24,6 +21,7 @@
         <nav>
             <ul class="nav-links">
                 <li><a href="index.html">Home</a></li>
+                <li><a href="map.html">Map</a></li>
                 <li><a href="dashboard.html">Courts</a></li>
                 <li><a href="venues.html" class="active">Find Courts</a></li>
                 <li><a href="favorites.html">Favorites</a></li>
@@ -40,15 +38,12 @@
                     <i class="fa-solid fa-chevron-down"></i>
                 </div>
                 
-                <!-- User Avatar Dropdown Menu -->
                 <div class="dropdown-menu" id="userDropdown">
-                    <!-- Profile Link -->
                     <a href="profile.html" class="dropdown-item">
                         <i class="fa-regular fa-user"></i>
                         <span>My Profile</span>
                     </a>
                     
-                    <!-- Vendor Center Link -->
                     <a href="my_venue.html" class="dropdown-item">
                         <i class="fa-solid fa-house-chimney"></i>
                         <span>My Center</span>
@@ -58,17 +53,18 @@
                         <i class="fa-solid fa-calendar-days"></i>
                         <span>Court Schedule</span>
                     </a>
+                    <a href="owner_statistics.html" class="dropdown-item">
+                        <i class="fa-solid fa-chart-column"></i>
+                        <span>Statistics</span>
+                    </a>
                     
-                    <!-- Booking History Link -->
                     <a href="my_bookings.html" class="dropdown-item">
                         <i class="fa-regular fa-calendar-check"></i>
                         <span>My Bookings</span>
                     </a>
                     
-                    <!-- Visual Divider -->
                     <div class="dropdown-divider"></div>
                     
-                    <!-- Logout Button -->
                     <a href="../backend/logout.php" class="dropdown-item logout-btn">
                         <i class="fa-solid fa-arrow-right-from-bracket"></i>
                         <span>Logout</span>
@@ -78,23 +74,38 @@
         </div>
     </header>
 
-    <!-- MAIN CONTENT SECTION -->
     <main class="venues-container">
         <div class="page-header">
             <h1>Explore Badminton Centers</h1>
             <p>Find and book the best badminton courts near you</p>
         </div>
+        
+        <form id="venueSearchForm" class="venue-search-bar">
+            <div class="venue-search-input-wrap">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input
+                    type="text"
+                    id="venueSearchInput"
+                    placeholder="Search by venue name or address..."
+                    autocomplete="off"
+                >
+                <button type="button" id="btnClearSearch" class="btn-clear-search" style="display: none;" title="Clear search">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <button type="submit" class="btn-venue-search">Search Courts</button>
+        </form>
 
-        <!-- Grid Container for Venue Cards -->
+    
         <div class="venue-grid" id="venueGrid">
-            <!-- Data will be dynamically rendered here by JavaScript -->
             <div class="loading-text text-center" style="grid-column: 1/-1;">
                 <i class="fa-solid fa-spinner fa-spin"></i> Loading venues...
             </div>
         </div>
+
+        <div class="venues-pagination" id="venuesPagination"></div>
     </main>
 
-    <!-- JavaScript Files -->
      <script src="js/index.js"></script>
     <script src="js/venues.js"></script>
 </body>

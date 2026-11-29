@@ -252,38 +252,26 @@ document.addEventListener("DOMContentLoaded", function() {
         btnConfirm.disabled = false;
     }
 
-    // 7. Handle booking submission
+    // 7. Handle booking submission (Redirect to Online Payment page)
     btnConfirm.addEventListener('click', function() {
-        this.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Processing...';
-        this.disabled = true;
+        if (selectedSlots.length === 0) return;
 
-        const payload = {
+        // Calculate total amount
+        const totalAmount = selectedSlots.reduce((sum, slot) => sum + slot.price, 0);
+
+        // Store pending booking data in sessionStorage for the payment page
+        const pendingBooking = {
             date: dateInput.value,
-            slots: selectedSlots 
+            slots: selectedSlots,
+            totalAmount: totalAmount,
+            summaryHTML: summaryList.innerHTML,
+            durationText: summaryDuration.textContent
         };
 
-        fetch('../backend/process_matrix_booking.php', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(payload)
-        })
-        .then(response => response.json())
-        .then(data => {
-            if (data.status === 'success') {
-                alert('Booking Confirmed successfully!');
-                window.location.href = 'my_bookings.html';
-            } else {
-                alert(data.message);
-                this.innerHTML = 'CONFIRM BOOKING';
-                this.disabled = false;
-            }
-        })
-        .catch(error => {
-            console.error('Submission Error:', error);
-            alert('A network error occurred. Please try again.');
-            this.innerHTML = 'CONFIRM BOOKING';
-            this.disabled = false;
-        });
+        sessionStorage.setItem('pendingBooking', JSON.stringify(pendingBooking));
+
+        // Redirect user to the payment checkout page
+        window.location.href = 'payment.html';
     });
 
     dateInput.addEventListener('change', (e) => fetchSchedule(e.target.value));

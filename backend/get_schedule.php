@@ -15,13 +15,13 @@ try {
     $db = new DatabaseConnection();
     $conn = $db->getConnection();
 
-    // STEP 1: Fetch courts and operational hours for the selected venue
-    // Added v.opening_time and v.closing_time to synchronize with the frontend matrix
+    // STEP 1: Fetch only AVAILABLE courts and operational hours for the selected venue
     $stmtCourts = $conn->prepare("
         SELECT c.court_id, c.court_name, c.price_per_hour, v.opening_time, v.closing_time 
         FROM courts c
         JOIN venues v ON c.venue_id = v.venue_id
         WHERE c.venue_id = :venue_id
+          AND c.status = 'available'
     ");
     $stmtCourts->execute(['venue_id' => $venueId]);
     $courts = $stmtCourts->fetchAll(PDO::FETCH_ASSOC);

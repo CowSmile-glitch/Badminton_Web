@@ -3,17 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <title>Owner Dashboard - CourtBooker</title>
-    <!-- Fonts & Icons -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
-    <!-- CSS Files -->
     <link rel="stylesheet" href="css/index.css"> 
     <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/owner_statistics.css">
 </head>
 <body>
 
-    <!-- UNIVERSAL NAVBAR -->
     <header class="navbar">
         <div class="logo">
             <a href="index.html" style="text-decoration: none;">
@@ -23,6 +21,7 @@
         <nav>
             <ul class="nav-links">
                 <li><a href="index.html">Home</a></li>
+                <li><a href="map.html">Map</a></li>
                 <li><a href="dashboard.html" class="active">Courts</a></li>
                 <li><a href="venues.html">Find Courts</a></li>
                 <li><a href="favorites.html">Favorites</a></li>
@@ -40,15 +39,12 @@
                     <i class="fa-solid fa-chevron-down"></i>
                 </div>
                 
-                <!-- User Avatar Dropdown Menu -->
                     <div class="dropdown-menu" id="userDropdown">
-                        <!-- Profile Link -->
                         <a href="profile.html" class="dropdown-item">
                             <i class="fa-regular fa-user"></i>
                             <span>My Profile</span>
                         </a>
                         
-                        <!-- Vendor Center Link -->
                         <a href="my_venue.html" class="dropdown-item">
                             <i class="fa-solid fa-house-chimney"></i>
                             <span>My Center</span>
@@ -58,17 +54,18 @@
                             <i class="fa-solid fa-calendar-days"></i>
                             <span>Court Schedule</span>
                         </a>
+                        <a href="owner_statistics.html" class="dropdown-item">
+                            <i class="fa-solid fa-chart-column"></i>
+                            <span>Statistics</span>
+                        </a>
                         
-                        <!-- Booking History Link -->
                         <a href="my_bookings.html" class="dropdown-item">
                             <i class="fa-regular fa-calendar-check"></i>
                             <span>My Bookings</span>
                         </a>
                         
-                        <!-- Visual Divider -->
                         <div class="dropdown-divider"></div>
                         
-                        <!-- Logout Button -->
                         <a href="../backend/logout.php" class="dropdown-item logout-btn">
                             <i class="fa-solid fa-arrow-right-from-bracket"></i>
                             <span>Logout</span>
@@ -78,11 +75,9 @@
         </div>
     </header>
 
-    <!-- MAIN CONTENT -->
     <div class="dashboard-container">
         <div class="dashboard-header">
             <h2><i class="fa-solid fa-clipboard-list"></i> My Courts Management</h2>
-            <!-- The "Add New Court" button has been restored here. -->
             <button class="btn btn-primary" id="btnOpenAddModal">
                 <i class="fa-solid fa-plus"></i> Add New Court
             </button>
@@ -100,16 +95,13 @@
                 </tr>
             </thead>
             <tbody id="courtList">
-                <!-- Data rendered by dashboard.js -->
             </tbody>
         </table>
     </div>
 
-    <!-- MODAL (Hidden) -->
     <div class="modal" id="courtModal">
         <div class="modal-content">
             <h3 id="modalTitle">Add New Court</h3>
-            <!-- The enctype attribute supports uploading image files. -->
             <form id="courtForm" enctype="multipart/form-data">
                 <input type="hidden" id="actionType" name="action" value="add">
                 <input type="hidden" id="courtId" name="court_id" value="">
@@ -146,8 +138,8 @@
         </div>
     </div>
 
-    <!-- JS Files -->
     <script src="js/index.js"></script>
     <script src="js/dashboard.js"></script>
+    <script src="js/owner_statistics.js"></script>
 </body>
 </html>

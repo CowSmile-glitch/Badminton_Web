@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Venues Map - CourtBooker</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+    <link rel="stylesheet" href="css/index.css">
+    <link rel="stylesheet" href="css/map.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="logo">
+            <a href="index.html" style="text-decoration: none;">
+                <img src="asset/images/logo_system.jpg" alt="CourtBooker Logo" class="navbar-logo">
+            </a>
+        </div>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="map.html" class="active">Map</a></li>
+                <li><a href="dashboard.html">Courts</a></li>
+                <li><a href="venues.html">Find Courts</a></li>
+                <li><a href="favorites.html">Favorites</a></li>
+            </ul>
+        </nav>
+        <div class="nav-buttons" id="nav-auth-section">
+            <a href="login.html" class="btn btn-outline" id="btnLogin">Log In</a>
+            <a href="register.html" class="btn btn-primary" id="btnSignup">Sign Up</a>
+
+            <div class="user-profile-dropdown" id="userProfile" style="display: none;">
+                <div class="user-info" id="userDropdownBtn">
+                    <img src="" alt="Avatar" id="userAvatar" class="avatar-img">
+                    <span id="userNameDisplay">User Name</span>
+                    <i class="fa-solid fa-chevron-down"></i>
+                </div>
+
+                <div class="dropdown-menu" id="userDropdown">
+                    <a href="profile.html" class="dropdown-item">
+                        <i class="fa-regular fa-user"></i>
+                        <span>My Profile</span>
+                    </a>
+                    <a href="my_venue.html" class="dropdown-item">
+                        <i class="fa-solid fa-house-chimney"></i>
+                        <span>My Center</span>
+                    </a>
+                    <a href="venue_schedule.html" class="dropdown-item">
+                        <i class="fa-solid fa-calendar-days"></i>
+                        <span>Court Schedule</span>
+                    </a>
+                    <a href="owner_statistics.html" class="dropdown-item">
+                        <i class="fa-solid fa-chart-column"></i>
+                        <span>Statistics</span>
+                    </a>
+                    <a href="my_bookings.html" class="dropdown-item">
+                        <i class="fa-regular fa-calendar-check"></i>
+                        <span>My Bookings</span>
+                    </a>
+                    <div class="dropdown-divider"></div>
+                    <a href="../backend/logout.php" class="dropdown-item logout-btn">
+                        <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                        <span>Logout</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="map-page-layout">
+        <aside class="map-sidebar">
+            <div class="map-sidebar-header">
+                <h2><i class="fa-solid fa-map-location-dot"></i> Badminton Venues</h2>
+                <p id="mapVenueCount">Loading venues...</p>
+                <div class="map-search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="mapSearchInput" placeholder="Search venue name or address..." autocomplete="off">
+                </div>
+            </div>
+
+            <div class="map-venue-list" id="mapVenueList">
+                <div class="map-loading-state">
+                    <i class="fa-solid fa-spinner fa-spin"></i> Loading venues onto map...
+                </div>
+            </div>
+        </aside>
+
+        <section class="map-canvas-section">
+            <div id="venuesMap"></div>
+            <button type="button" id="btnLocateMe" class="btn-locate-me" title="Center on my location">
+                <i class="fa-solid fa-location-crosshairs"></i>
+            </button>
+        </section>
+    </main>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="js/index.js"></script>
+    <script src="js/map.js"></script>
+</body>
+</html>

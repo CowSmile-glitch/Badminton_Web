@@ -1,40 +1,64 @@
-/* ================= MY VENUE MANAGEMENT CARD STYLES ================= */
+/* ================= MY VENUE MANAGEMENT TWO-COLUMN LAYOUT ================= */
 .management-container {
-    max-width: 800px;
-    margin: 100px auto 50px;
-    padding: 0 20px;
+    max-width: 1360px;
+    margin: 95px auto 50px;
+    padding: 0 28px;
 }
 
-.page-header h2 { font-size: 26px; color: #1a1a1a; margin-bottom: 8px; }
-.page-header p { color: #666; font-size: 15px; margin-bottom: 30px; }
+.page-header {
+    margin-bottom: 24px;
+}
 
-/* Main Card Styling */
+.page-header h2 {
+    font-size: 26px;
+    color: #1a1a1a;
+    margin: 0 0 6px;
+}
+
+.page-header p {
+    color: #666;
+    font-size: 15px;
+    margin: 0;
+}
+
+/* Two-column grid: Left card + Right details panel */
+.venue-layout-grid {
+    display: grid;
+    grid-template-columns: 380px minmax(0, 1fr);
+    gap: 28px;
+    align-items: start;
+}
+
+/* ================= LEFT COLUMN: VENUE CARD ================= */
 .venue-card {
     background: #ffffff;
     border-radius: 12px;
     overflow: hidden;
-    box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
     border: 1px solid #eaeaea;
+    position: sticky;
+    top: 90px;
 }
 
 /* Image & Badge */
 .vc-image-container {
     position: relative;
     width: 100%;
-    height: 250px;
+    height: 220px;
 }
 
 .vc-image-container img {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    display: block;
 }
 
 .vc-badge {
     position: absolute;
     top: 15px;
     right: 15px;
-    background-color: #28a745; /* Green active badge */
+    background-color: #28a745;
     color: white;
     padding: 5px 12px;
     border-radius: 20px;
@@ -45,37 +69,39 @@
 
 /* Card Content */
 .vc-content {
-    padding: 25px;
+    padding: 22px;
 }
 
 .vc-title {
-    font-size: 24px;
+    font-size: 22px;
     font-weight: 700;
     color: #2c3e50;
-    margin-bottom: 12px;
+    margin: 0 0 12px;
 }
 
 .vc-location {
     font-size: 14px;
     color: #7f8c8d;
-    margin-bottom: 15px;
+    margin-bottom: 12px;
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     gap: 8px;
 }
 
 .vc-location i {
-    color: #dc3545; /* Red location pin */
+    color: #dc3545;
     font-size: 16px;
+    margin-top: 2px;
 }
 
 .vc-hours {
     font-size: 14px;
     color: #333;
-    margin-bottom: 25px;
+    margin-bottom: 20px;
     display: flex;
     align-items: center;
     gap: 8px;
+    flex-wrap: wrap;
 }
 
 .vc-hours i {
@@ -89,37 +115,45 @@
 /* Action Buttons */
 .vc-actions {
     display: flex;
-    gap: 15px;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
     border-top: 1px solid #f0f0f0;
-    padding-top: 20px;
+    padding-top: 18px;
 }
 
 .btn-manage-courts {
     background: transparent;
-    color: #6f42c1; /* Purple text */
+    color: #6f42c1;
     border: none;
+    padding: 8px 4px;
     font-weight: 700;
-    font-size: 14px;
+    font-size: 13px;
     cursor: pointer;
-    display: flex;
+    display: inline-flex;
     align-items: center;
     gap: 6px;
     transition: opacity 0.2s;
 }
 
-.btn-manage-courts i { color: #6f42c1; }
-.btn-manage-courts:hover { opacity: 0.7; }
+.btn-manage-courts i {
+    color: #6f42c1;
+}
+
+.btn-manage-courts:hover {
+    opacity: 0.7;
+}
 
 .btn-edit-profile {
-    background: #f1f3f5; /* Light gray bg */
+    background: #f1f3f5;
     color: #333;
     border: none;
-    padding: 8px 16px;
+    padding: 8px 14px;
     border-radius: 6px;
     font-weight: 600;
     font-size: 13px;
     cursor: pointer;
-    display: flex;
+    display: inline-flex;
     align-items: center;
     gap: 6px;
     transition: background 0.2s;
@@ -127,6 +161,77 @@
 
 .btn-edit-profile:hover {
     background: #e2e6ea;
+}
+
+.btn-delete-venue {
+    background-color: #e53935;
+    color: #ffffff;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 13px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: background-color 0.2s;
+}
+
+.btn-delete-venue:hover {
+    background-color: #c62828;
+}
+
+/* ================= RIGHT COLUMN: VENUE DETAILS TABS ================= */
+.venue-details-section {
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.06);
+    border: 1px solid #eaeaea;
+    padding: 22px 26px;
+    min-height: 420px;
+}
+
+.venue-tabs {
+    display: flex;
+    border-bottom: 1px solid #e2e8f0;
+    margin-bottom: 20px;
+    overflow-x: auto;
+    gap: 4px;
+}
+
+.tab-btn {
+    background: none;
+    border: none;
+    padding: 12px 20px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #666;
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    white-space: nowrap;
+    transition: all 0.25s ease;
+}
+
+.tab-btn:hover {
+    color: #00796b;
+}
+
+.tab-btn.active {
+    color: #00796b;
+    border-bottom: 3px solid #00796b;
+}
+
+.tab-content {
+    padding: 8px 0;
+    animation: fadeIn 0.35s;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(5px); }
+    to { opacity: 1; transform: translateY(0); }
 }
 
 /* ================= EDIT MODAL STYLES ================= */
@@ -139,9 +244,20 @@
     margin-top: 5px;
     outline: none;
 }
-.form-control:focus { border-color: #007bff; }
-.form-group { margin-bottom: 15px; }
-.form-group label { font-weight: 600; font-size: 14px; color: #444; }
+
+.form-control:focus {
+    border-color: #007bff;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    font-weight: 600;
+    font-size: 14px;
+    color: #444;
+}
 
 .btn-save-changes {
     width: 100%;
@@ -155,52 +271,21 @@
     cursor: pointer;
     margin-top: 10px;
 }
-.btn-save-changes:hover { background-color: #0056b3; }
 
-/* ================= VENUE TABS STYLING ================= */
-.tab-btn {
-    background: none;
-    border: none;
-    padding: 12px 24px;
-    font-size: 15px;
-    font-weight: 600;
-    color: #666;
-    cursor: pointer;
-    border-bottom: 3px solid transparent;
-    white-space: nowrap;
-    transition: all 0.3s ease;
+.btn-save-changes:hover {
+    background-color: #0056b3;
 }
-
-.tab-btn:hover {
-    color: #00796b;
-}
-
-.tab-btn.active {
-    color: #00796b;
-    border-bottom: 3px solid #00796b;
-}
-
-.tab-content {
-    padding: 10px 0;
-    animation: fadeIn 0.4s;
-}
-
-@keyframes fadeIn {
-    from { opacity: 0; transform: translateY(5px); }
-    to { opacity: 1; transform: translateY(0); }
-}
-
 
 /* ================= LIGHTBOX STYLING ================= */
 .lightbox-modal {
-    display: none; 
-    position: fixed; 
-    z-index: 9999; 
+    display: none;
+    position: fixed;
+    z-index: 9999;
     left: 0;
     top: 0;
-    width: 100%; 
-    height: 100%; 
-    background-color: rgba(0, 0, 0, 0.85); 
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.85);
     backdrop-filter: blur(4px);
 }
 
@@ -214,7 +299,7 @@
     left: 50%;
     transform: translate(-50%, -50%);
     border-radius: 8px;
-    box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
     animation: zoomIn 0.3s ease;
     cursor: default;
 }
@@ -238,6 +323,17 @@
 }
 
 @keyframes zoomIn {
-    from {transform: translate(-50%, -50%) scale(0.8); opacity: 0;}
-    to {transform: translate(-50%, -50%) scale(1); opacity: 1;}
+    from { transform: translate(-50%, -50%) scale(0.8); opacity: 0; }
+    to { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+}
+
+/* ================= RESPONSIVE BREAKPOINT ================= */
+@media (max-width: 960px) {
+    .venue-layout-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .venue-card {
+        position: static;
+    }
 }

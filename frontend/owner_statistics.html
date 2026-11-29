@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Revenue & Court Statistics - CourtBooker</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link rel="stylesheet" href="css/index.css">
+    <link rel="stylesheet" href="css/owner_statistics.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="logo">
+            <a href="index.html" style="text-decoration: none;">
+                <img src="asset/images/logo_system.jpg" alt="CourtBooker Logo" class="navbar-logo">
+            </a>
+        </div>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="map.html">Map</a></li>
+                <li><a href="dashboard.html">Courts</a></li>
+                <li><a href="venues.html">Find Courts</a></li>
+                <li><a href="favorites.html">Favorites</a></li>
+            </ul>
+        </nav>
+        <div class="nav-buttons" id="nav-auth-section">
+            <a href="login.html" class="btn btn-outline" id="btnLogin">Log In</a>
+            <a href="register.html" class="btn btn-primary" id="btnSignup">Sign Up</a>
+
+            <div class="user-profile-dropdown" id="userProfile" style="display: none;">
+                <div class="user-info" id="userDropdownBtn">
+                    <img src="" alt="Avatar" id="userAvatar" class="avatar-img">
+                    <span id="userNameDisplay">User Name</span>
+                    <i class="fa-solid fa-chevron-down"></i>
+                </div>
+
+                <div class="dropdown-menu" id="userDropdown">
+                    <a href="profile.html" class="dropdown-item">
+                        <i class="fa-regular fa-user"></i>
+                        <span>My Profile</span>
+                    </a>
+                    <a href="my_venue.html" class="dropdown-item">
+                        <i class="fa-solid fa-house-chimney"></i>
+                        <span>My Center</span>
+                    </a>
+                    <a href="venue_schedule.html" class="dropdown-item">
+                        <i class="fa-solid fa-calendar-days"></i>
+                        <span>Court Schedule</span>
+                    </a>
+                    <a href="owner_statistics.html" class="dropdown-item">
+                        <i class="fa-solid fa-chart-column"></i>
+                        <span>Statistics</span>
+                    </a>
+                    <a href="my_bookings.html" class="dropdown-item">
+                        <i class="fa-regular fa-calendar-check"></i>
+                        <span>My Bookings</span>
+                    </a>
+                    <div class="dropdown-divider"></div>
+                    <a href="../backend/logout.php" class="dropdown-item logout-btn">
+                        <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                        <span>Logout</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="stats-container">
+        <div class="stats-header">
+            <div>
+                <h1><i class="fa-solid fa-chart-column"></i> Revenue & Court Statistics</h1>
+                <p id="statsSubtitle">Completed sessions only (excluding cancelled or upcoming bookings).</p>
+            </div>
+
+            <div class="stats-controls">
+                <div class="period-tabs" id="periodTabs">
+                    <button type="button" class="period-btn" data-period="day">1 Day</button>
+                    <button type="button" class="period-btn" data-period="week">1 Week</button>
+                    <button type="button" class="period-btn active" data-period="month">1 Month</button>
+                    <button type="button" class="period-btn" data-period="year">1 Year</button>
+                </div>
+
+                <div class="date-picker-wrap">
+                    <label for="statsDateInput"><i class="fa-regular fa-calendar"></i></label>
+                    <input type="date" id="statsDateInput">
+                </div>
+            </div>
+        </div>
+
+        <div id="statsAlert" class="stats-alert" style="display: none;"></div>
+
+        <section class="kpi-grid">
+            <div class="kpi-card">
+                <div class="kpi-icon revenue-icon">
+                    <i class="fa-solid fa-sack-dollar"></i>
+                </div>
+                <div class="kpi-info">
+                    <span class="kpi-label">Total Revenue (<span id="kpiRangeLabel">--</span>)</span>
+                    <strong class="kpi-value" id="kpiTotalRevenue">0 ₫</strong>
+                </div>
+            </div>
+
+            <div class="kpi-card">
+                <div class="kpi-icon hours-icon">
+                    <i class="fa-regular fa-clock"></i>
+                </div>
+                <div class="kpi-info">
+                    <span class="kpi-label">Total Completed Court Hours</span>
+                    <strong class="kpi-value" id="kpiTotalHours">0 hrs</strong>
+                </div>
+            </div>
+
+            <div class="kpi-card">
+                <div class="kpi-icon courts-icon">
+                    <i class="fa-solid fa-layer-group"></i>
+                </div>
+                <div class="kpi-info">
+                    <span class="kpi-label">Active / Registered Courts</span>
+                    <strong class="kpi-value" id="kpiTotalCourts">0</strong>
+                </div>
+            </div>
+        </section>
+
+        <section class="charts-grid">
+            <div class="chart-card">
+                <div class="chart-card-header">
+                    <h2 id="revenueChartTitle">Revenue Overview</h2>
+                    <span class="chart-badge" id="revenueChartRange">--</span>
+                </div>
+                <div class="chart-canvas-wrap">
+                    <canvas id="revenueBarChart"></canvas>
+                </div>
+            </div>
+
+            <div class="chart-card">
+                <div class="chart-card-header">
+                    <h2>Booked Hours by Court</h2>
+                    <span class="chart-badge">Auto-synced with courts</span>
+                </div>
+                <div class="chart-canvas-wrap">
+                    <canvas id="courtHoursBarChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <section class="table-card">
+            <div class="chart-card-header">
+                <h2>Court Performance Breakdown</h2>
+            </div>
+            <div class="table-responsive">
+                <table class="stats-table">
+                    <thead>
+                        <tr>
+                            <th>Court Name</th>
+                            <th>Status</th>
+                            <th>Completed Hours</th>
+                            <th>Revenue Collected</th>
+                        </tr>
+                    </thead>
+                    <tbody id="courtBreakdownBody">
+                        <tr>
+                            <td colspan="4" class="table-empty">Loading statistics...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script src="js/index.js"></script>
+    <script src="js/owner_statistics.js"></script>
+</body>
+</html>

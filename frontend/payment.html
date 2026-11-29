@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Payment - CourtBooker</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/index.css">
+    <link rel="stylesheet" href="css/payment.css">
+</head>
+<body style="background-color: #f4f6f9;">
+
+    <main class="payment-container">
+        <div class="payment-header">
+            <a href="javascript:history.back()" class="back-link"><i class="fa-solid fa-arrow-left"></i> Back to Court Selection</a>
+            <h2><i class="fa-solid fa-shield-halved"></i> Secure Online Checkout</h2>
+        </div>
+
+        <div class="payment-grid">
+            <div class="payment-card summary-card">
+                <h3>Booking Summary</h3>
+                <div class="summary-meta">
+                    <span><i class="fa-regular fa-calendar"></i> Date: <strong id="payDate">--</strong></span>
+                    <span><i class="fa-regular fa-clock"></i> Duration: <strong id="payDuration">--</strong></span>
+                </div>
+                <ul id="paySlotList" class="slot-list"></ul>
+                <div class="total-row">
+                    <span>Total Amount:</span>
+                    <span id="payTotalAmount" class="total-price">0 VND</span>
+                </div>
+            </div>
+
+            <div class="payment-card method-card">
+                <h3>Select Payment Method</h3>
+                
+                <div class="method-tabs">
+                    <label class="method-option active">
+                        <input type="radio" name="paymentMethod" value="vietqr" checked>
+                        <i class="fa-solid fa-qrcode"></i>
+                        <span>VietQR</span>
+                    </label>
+                    <label class="method-option">
+                        <input type="radio" name="paymentMethod" value="momo">
+                        <i class="fa-solid fa-wallet"></i>
+                        <span>MoMo</span>
+                    </label>
+                    <label class="method-option">
+                        <input type="radio" name="paymentMethod" value="card">
+                        <i class="fa-regular fa-credit-card"></i>
+                        <span>Bank Card</span>
+                    </label>
+                </div>
+
+                <div id="vietqrPanel" class="method-panel active">
+                    <p class="instruction">Scan the QR code below using any Vietnamese banking app.</p>
+                    <div class="qr-wrapper">
+                        <img id="vietqrImg" src="" alt="VietQR Code">
+                    </div>
+                    <p class="bank-note">Transfer Content: <strong id="transferRef">COURTBOOKER</strong></p>
+                </div>
+
+                <div id="momoPanel" class="method-panel">
+                    <p class="instruction">Open your <strong>MoMo E-Wallet</strong> app and scan to pay.</p>
+                    <div class="momo-box">
+                        <i class="fa-solid fa-mobile-screen-button fa-3x"></i>
+                        <p>MoMo Merchant: <strong>Court Master Badminton</strong></p>
+                        <p>Amount: <strong id="momoAmount">0 VND</strong></p>
+                    </div>
+                </div>
+
+                <div id="cardPanel" class="method-panel">
+                    <div class="form-group">
+                        <label>Cardholder Name</label>
+                        <input type="text" id="cardName" placeholder="NGUYEN VAN A">
+                    </div>
+                    <div class="form-group">
+                        <label>Card Number</label>
+                        <input type="text" id="cardNumber" placeholder="9704 1234 5678 9012" maxlength="19">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Expiry Date</label>
+                            <input type="text" id="cardExpiry" placeholder="MM/YY" maxlength="5">
+                        </div>
+                        <div class="form-group">
+                            <label>CVV</label>
+                            <input type="password" id="cardCvv" placeholder="123" maxlength="3">
+                        </div>
+                    </div>
+                </div>
+
+                <button id="btnConfirmPayment" class="btn-pay">
+                    <i class="fa-solid fa-lock"></i> Confirm & Complete Payment
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/payment.js"></script>
+</body>
+</html>

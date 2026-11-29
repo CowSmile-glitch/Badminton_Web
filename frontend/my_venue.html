@@ -7,12 +7,11 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
-    <!-- Core CSS and Page CSS -->
     <link rel="stylesheet" href="css/index.css">
-    <link rel="stylesheet" href="css/my_venue.css">
+    <link rel="stylesheet" href="css/my_venue.css?v=2">
+    <link rel="stylesheet" href="css/reviews.css?v=2">
 </head>
 <body>
-    <!-- ================= MAIN NAVBAR ================= -->
     <header class="navbar">
         <div class="logo">
             <a href="index.html" style="text-decoration: none;">
@@ -22,10 +21,10 @@
         <nav>
             <ul class="nav-links">
                 <li><a href="index.html">Home</a></li>
+                <li><a href="map.html">Map</a></li>
                 <li><a href="dashboard.html">Courts</a></li>
                 <li><a href="venues.html">Find Courts</a></li>
                 <li><a href="favorites.html">Favorites</a></li>
-                
             </ul>
         </nav>
         <div class="nav-buttons" id="nav-auth-section">
@@ -39,46 +38,36 @@
                     <i class="fa-solid fa-chevron-down"></i>
                 </div>
                 
-                <!-- User Avatar Dropdown Menu -->
-                    <div class="dropdown-menu" id="userDropdown">
-                        <!-- Profile Link -->
-                        <a href="profile.html" class="dropdown-item">
-                            <i class="fa-regular fa-user"></i>
-                            <span>My Profile</span>
-                        </a>
-                        
-                        <!-- Vendor Center Link -->
-                        <a href="my_venue.html" class="dropdown-item">
-                            <i class="fa-solid fa-house-chimney"></i>
-                            <span>My Center</span>
-                        </a>
-
-                        <a href="venue_schedule.html" class="dropdown-item">
-                            <i class="fa-solid fa-calendar-days"></i>
-                            <span>Court Schedule</span>
-                        </a>
-                        
-                        <!-- Booking History Link -->
-                        <a href="my_bookings.html" class="dropdown-item">
-                            <i class="fa-regular fa-calendar-check"></i>
-                            <span>My Bookings</span>
-                        </a>
-                        
-                        <!-- Visual Divider -->
-                        <div class="dropdown-divider"></div>
-                        
-                        <!-- Logout Button -->
-                        <a href="../backend/logout.php" class="dropdown-item logout-btn">
-                            <i class="fa-solid fa-arrow-right-from-bracket"></i>
-                            <span>Logout</span>
-                        </a>
-                    </div>
+                <div class="dropdown-menu" id="userDropdown">
+                    <a href="profile.html" class="dropdown-item">
+                        <i class="fa-regular fa-user"></i>
+                        <span>My Profile</span>
+                    </a>
+                    <a href="my_venue.html" class="dropdown-item">
+                        <i class="fa-solid fa-house-chimney"></i>
+                        <span>My Center</span>
+                    </a>
+                    <a href="venue_schedule.html" class="dropdown-item">
+                        <i class="fa-solid fa-calendar-days"></i>
+                        <span>Court Schedule</span>
+                    </a>
+                    <a href="owner_statistics.html" class="dropdown-item">
+                        <i class="fa-solid fa-chart-column"></i>
+                        <span>Statistics</span>
+                    </a>
+                    <a href="my_bookings.html" class="dropdown-item">
+                        <i class="fa-regular fa-calendar-check"></i>
+                        <span>My Bookings</span>
+                    </a>
+                    <div class="dropdown-divider"></div>
+                    <a href="../backend/logout.php" class="dropdown-item logout-btn">
+                        <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                        <span>Logout</span>
+                    </a>
+                </div>
             </div>
         </div>
     </header>
-    <!-- ================= END NAVBAR ================= -->
-
-    <!-- INCLUDE YOUR NAVBAR HERE -->
 
     <main class="management-container">
         <div class="page-header">
@@ -86,80 +75,72 @@
             <p>Manage your badminton center details and courts.</p>
         </div>
 
-        <!-- Venue Management Card matching the provided image -->
-        <div class="venue-card" id="venueCard">
-            <!-- Image Section with Active Badge -->
-            <div class="vc-image-container">
-                <img src="asset/images/badminton1.avif" alt="Venue Image" id="vcImage">
-                <span class="vc-badge active" id="vcBadge">ACTIVE</span>
-            </div>
+        <div class="venue-layout-grid">
             
-            <!-- Content Section -->
-            <div class="vc-content">
-                <h3 class="vc-title" id="vcName">An Khanh Sport</h3>
-                <div class="vc-location">
-                    <i class="fa-solid fa-location-dot"></i> 
-                    <span id="vcAddress">3/2 Street, Can Tho</span>
-                </div>
-                <div class="vc-hours">
-                    <i class="fa-regular fa-clock"></i> 
-                    <span class="hours-label">Operating Hours:</span> 
-                    <span id="vcTime">05:00 - 22:00</span>
+            <div class="venue-card" id="venueCard">
+                <div class="vc-image-container">
+                    <img src="asset/images/badminton1.avif" alt="Venue Image" id="vcImage">
+                    <span class="vc-badge active" id="vcBadge">ACTIVE</span>
                 </div>
                 
-                <!-- Action Buttons -->
-                <div class="vc-actions">
-                    <button class="btn-manage-courts" onclick="location.href='dashboard.html'">
-                        <i class="fa-solid fa-layer-group"></i> Manage Courts
-                    </button>
-                    <button class="btn-edit-profile" onclick="location.href='edit_venue.html'">
-                        <i class="fa-solid fa-pen"></i> Edit Profile
-                    </button>
-                    <button id="btnDeleteVenue" style="background-color: #e53935; color: white; border: none; padding: 10px 15px; border-radius: 5px; cursor: pointer; font-weight: 600; transition: 0.3s; margin-left: 10px;">
-                        <i class="fa-solid fa-trash"></i> Delete
-                    </button>
+                <div class="vc-content">
+                    <h3 class="vc-title" id="vcName">An Khanh Sport</h3>
+                    <div class="vc-location">
+                        <i class="fa-solid fa-location-dot"></i> 
+                        <span id="vcAddress">3/2 Street, Can Tho</span>
+                    </div>
+                    <div class="vc-hours">
+                        <i class="fa-regular fa-clock"></i> 
+                        <span class="hours-label">Operating Hours:</span> 
+                        <span id="vcTime">05:00 - 22:00</span>
+                    </div>
+                    
+                    <div class="vc-actions">
+                        <button class="btn-manage-courts" onclick="location.href='dashboard.html'">
+                            <i class="fa-solid fa-layer-group"></i> Manage Courts
+                        </button>
+                        <button class="btn-edit-profile" onclick="location.href='edit_venue.html'">
+                            <i class="fa-solid fa-pen"></i> Edit Profile
+                        </button>
+                        <button id="btnDeleteVenue" class="btn-delete-venue">
+                            <i class="fa-solid fa-trash"></i> Delete
+                        </button>
+                    </div>
                 </div>
-            </div>
-        </div>
-        <!-- ================= VENUE DETAILS TABS ================= -->
-        <!-- Hidden by default, will be shown via JS when venue loads -->
-        <div class="venue-details-section" id="venueDetailsSection" style="margin-top: 30px; background: #fff; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); padding: 20px;">
-            
-            <!-- Tab Navigation -->
-            <div class="venue-tabs" style="display: flex; border-bottom: 1px solid #ddd; margin-bottom: 20px; overflow-x: auto;">
-                <button class="tab-btn active" onclick="openTab(event, 'tab-info')" id="defaultOpen">Information</button>
-                <button class="tab-btn" onclick="openTab(event, 'tab-services')">Services</button>
-                <button class="tab-btn" onclick="openTab(event, 'tab-images')">Images</button>
-                <button class="tab-btn" onclick="openTab(event, 'tab-rules')">Terms & Policies</button>
-                <button class="tab-btn" onclick="openTab(event, 'tab-reviews')">Reviews</button>
-            </div>
-            <!-- Tab Content: Services -->
-            <div id="tab-services" class="tab-content" style="display: none;">
-                
             </div>
 
-            <!-- Placeholder for other tabs -->
-            <div id="tab-info" class="tab-content" style="display: none;">
-                <h3 class="tab-title" style="color: #00796b; margin-bottom: 15px;">Information</h3>
-                <p>General information about the venue will be displayed here.</p>
+            <div class="venue-details-section" id="venueDetailsSection">
+                <div class="venue-tabs">
+                    <button class="tab-btn active" onclick="openTab(event, 'tab-info')" id="defaultOpen">Information</button>
+                    <button class="tab-btn" onclick="openTab(event, 'tab-services')">Services</button>
+                    <button class="tab-btn" onclick="openTab(event, 'tab-images')">Images</button>
+                    <button class="tab-btn" onclick="openTab(event, 'tab-rules')">Terms & Policies</button>
+                    <button class="tab-btn" onclick="openTab(event, 'tab-reviews')">Reviews</button>
+                </div>
+
+                <div id="tab-services" class="tab-content" style="display: none;"></div>
+
+                <div id="tab-info" class="tab-content" style="display: none;">
+                    <h3 class="tab-title" style="color: #00796b; margin-bottom: 15px;">Information</h3>
+                    <p>General information about the venue will be displayed here.</p>
+                </div>
+
+                <div id="tab-membership" class="tab-content" style="display: none;"><p>Membership plans content.</p></div>
+                <div id="tab-images" class="tab-content" style="display: none;"><p>Gallery content.</p></div>
+                <div id="tab-rules" class="tab-content" style="display: none;"><p>Rules and policies content.</p></div>
+                <div id="tab-reviews" class="tab-content" style="display: none;"><p>Customer reviews content.</p></div>
             </div>
-            <div id="tab-membership" class="tab-content" style="display: none;"><p>Membership plans content.</p></div>
-            <div id="tab-images" class="tab-content" style="display: none;"><p>Gallery content.</p></div>
-            <div id="tab-rules" class="tab-content" style="display: none;"><p>Rules and policies content.</p></div>
-            <div id="tab-reviews" class="tab-content" style="display: none;"><p>Customer reviews content.</p></div>
+
         </div>
     </main>
 
-    <!-- ================= LIGHTBOX MODAL ================= -->
     <div id="imageLightbox" class="lightbox-modal" onclick="closeLightbox()">
         <span class="lightbox-close" onclick="closeLightbox()">&times;</span>
         <img class="lightbox-content" id="lightboxImage" onclick="event.stopPropagation()">
     </div>
-    
 
-    <!-- JavaScript Files -->
     <script src="js/index.js"></script>
     <script src="js/my_venue.js"></script>
-    
+    <script src="js/reviews.js?v=3"></script>
 </body>
 </html>

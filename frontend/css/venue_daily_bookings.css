@@ -1,0 +1,111 @@
+/* ================= DAILY BOOKING SUMMARY SECTION ================= */
+.daily-bookings-card {
+    background: #ffffff;
+    border-radius: 14px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+    padding: 24px 28px;
+    margin: 24px auto 48px;
+    max-width: 1400px;
+    width: calc(100% - 40px);
+    box-sizing: border-box;
+}
+
+.daily-bookings-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.daily-bookings-header h2 {
+    margin: 0;
+    font-size: 20px;
+    color: #0f172a;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.daily-bookings-header h2 i {
+    color: #00796b;
+}
+
+.daily-date-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    border-radius: 20px;
+    background: #f0fdfa;
+    border: 1px solid #ccfbf1;
+    color: #00796b;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.daily-bookings-table-wrap {
+    overflow-x: auto;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+}
+
+.daily-bookings-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.daily-bookings-table th,
+.daily-bookings-table td {
+    padding: 13px 16px;
+    text-align: left;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.daily-bookings-table thead th {
+    background: #f8fafc;
+    color: #475569;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.daily-bookings-table tbody tr:hover {
+    background: #f8fafc;
+}
+
+.daily-bookings-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.daily-bookings-table tfoot td {
+    background: #f0fdfa;
+    color: #0f172a;
+    font-weight: 700;
+    border-top: 1px solid #ccfbf1;
+}
+
+.customer-name-cell {
+    font-weight: 600;
+    color: #1e293b;
+}
+
+.booking-slots-cell {
+    color: #64748b;
+    font-size: 13px;
+}
+
+.booking-amount-cell {
+    font-weight: 700;
+    color: #00796b;
+    white-space: nowrap;
+}
+
+.daily-empty-row {
+    text-align: center !important;
+    color: #64748b !important;
+    padding: 32px 16px !important;
+    font-size: 15px;
+    font-style: italic;
+}

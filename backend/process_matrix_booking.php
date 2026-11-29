@@ -28,6 +28,9 @@ try {
     // Start database transaction
     $conn->beginTransaction();
 
+    // Prepare statement to verify court availability before booking
+    $checkCourtStmt = $conn->prepare("SELECT status FROM courts WHERE court_id = :court_id LIMIT 1");
+
     $insertQuery = "
         INSERT INTO bookings (customer_id, court_id, booking_date, start_time, end_time, total_price, status) 
         VALUES (:customer_id, :court_id, :date, :start_time, :end_time, :price, 'confirmed')
@@ -36,6 +39,16 @@ try {
 
     foreach ($selectedSlots as $slot) {
         $courtId = $slot['courtId'];
+
+        // Block booking if the court is disabled or unavailable
+        $checkCourtStmt->execute(['court_id' => $courtId]);
+        $courtStatus = $checkCourtStmt->fetchColumn();
+        if ($courtStatus !== 'available') {
+            $conn->rollBack();
+            echo json_encode(['status' => 'error', 'message' => 'One of the selected courts is currently disabled. Please refresh the page.']);
+            exit();
+        }
+
         $startTime = $slot['time'] . ':00';
         $price = $slot['price']; 
         
@@ -67,4 +80,4 @@ try {
         echo json_encode(['status' => 'error', 'message' => 'System error: ' . $e->getMessage()]);
     }
 }
-?>
+?> 

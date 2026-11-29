@@ -66,3 +66,132 @@ body { background-color: #f8f9fa; padding-top: 0; }
 /* Booking Button */
 .btn-book { background-color: #fbc02d; color: white; border: none; padding: 8px 15px; border-radius: 5px; font-weight: bold; font-size: 13px; cursor: pointer; transition: 0.2s; white-space: nowrap; text-decoration: none;}
 .btn-book:hover { background-color: #f57f17; }
+
+/* ================= VENUE SEARCH BAR ================= */
+.venue-search-bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    max-width: 720px;
+    margin: 0 auto 30px;
+    background: #ffffff;
+    padding: 8px;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+}
+
+.venue-search-input-wrap {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 12px;
+}
+
+.venue-search-input-wrap i.fa-magnifying-glass {
+    color: #94a3b8;
+    font-size: 15px;
+}
+
+.venue-search-input-wrap input {
+    width: 100%;
+    border: none;
+    outline: none;
+    font-size: 14px;
+    color: #1e293b;
+    background: transparent;
+    padding: 8px 0;
+}
+
+.btn-clear-search {
+    background: #f1f5f9;
+    border: none;
+    color: #64748b;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-clear-search:hover {
+    background: #e2e8f0;
+    color: #1e293b;
+}
+
+.btn-venue-search {
+    background-color: #00796b;
+    color: #ffffff;
+    border: none;
+    padding: 11px 22px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 0.2s ease;
+}
+
+.btn-venue-search:hover {
+    background-color: #00695c;
+}
+
+@media (max-width: 600px) {
+    .venue-search-bar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .btn-venue-search {
+        width: 100%;
+    }
+}
+
+/* ================= VENUES PAGINATION BAR ================= */
+.venues-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin: 32px 0 20px;
+    flex-wrap: wrap;
+}
+
+.venue-page-btn {
+    min-width: 38px;
+    height: 38px;
+    padding: 0 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #334155;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: all 0.2s ease;
+}
+
+.venue-page-btn:hover:not(:disabled) {
+    border-color: #00796b;
+    color: #00796b;
+    background: #f0fdfa;
+}
+
+.venue-page-btn.active {
+    background: #00796b;
+    border-color: #00796b;
+    color: #ffffff;
+}
+
+.venue-page-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}

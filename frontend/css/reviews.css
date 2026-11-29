@@ -1,0 +1,468 @@
+/* ================= VENUE REVIEWS TAB STYLES ================= */
+
+.reviews-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+/* Rating Summary Bar */
+.reviews-summary-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding: 20px 24px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+}
+
+.summary-score-group {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.summary-big-score {
+    font-size: 38px;
+    font-weight: 700;
+    color: #00796b;
+    line-height: 1;
+}
+
+.summary-stars-block .star-display {
+    font-size: 18px;
+    color: #f59e0b;
+    margin-bottom: 4px;
+}
+
+.summary-total-count {
+    font-size: 13px;
+    color: #64748b;
+}
+
+.owner-mod-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    background: #e0f2f1;
+    color: #00695c;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* Info / Notice Banner */
+.review-notice-box {
+    padding: 14px 18px;
+    background: #f1f5f9;
+    border-left: 4px solid #00796b;
+    border-radius: 6px;
+    color: #334155;
+    font-size: 14px;
+}
+
+/* Review Form Card */
+.review-form-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 22px;
+}
+
+.review-form-card h4 {
+    margin: 0 0 16px 0;
+    color: #1e293b;
+    font-size: 17px;
+}
+
+/* Interactive 5-Star Picker */
+.star-picker-group {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.star-picker {
+    display: inline-flex;
+    gap: 6px;
+    font-size: 26px;
+    cursor: pointer;
+}
+
+.star-picker i {
+    color: #cbd5e1;
+    transition: transform 0.15s ease, color 0.15s ease;
+}
+
+.star-picker i.active,
+.star-picker i.hovered {
+    color: #f59e0b;
+}
+
+.star-picker i:hover {
+    transform: scale(1.15);
+}
+
+.star-label-text {
+    font-size: 14px;
+    font-weight: 600;
+    color: #475569;
+}
+
+.review-textarea {
+    width: 100%;
+    min-height: 95px;
+    padding: 12px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 14px;
+    resize: vertical;
+    box-sizing: border-box;
+    outline: none;
+    margin-bottom: 14px;
+}
+
+.review-textarea:focus {
+    border-color: #00796b;
+    box-shadow: 0 0 0 3px rgba(0, 121, 107, 0.12);
+}
+
+/* Image Upload Row */
+.review-upload-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.upload-trigger-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 14px;
+    background: #f8fafc;
+    border: 1px dashed #94a3b8;
+    border-radius: 8px;
+    color: #334155;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.upload-trigger-label:hover {
+    border-color: #00796b;
+    color: #00796b;
+    background: #f0fdfa;
+}
+
+.upload-trigger-label input[type="file"] {
+    display: none;
+}
+
+.review-preview-wrapper {
+    position: relative;
+    display: inline-block;
+    margin-top: 12px;
+}
+
+.review-preview-wrapper img {
+    max-height: 110px;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+    object-fit: cover;
+}
+
+.btn-remove-preview {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: none;
+    background: #dc2626;
+    color: #ffffff;
+    font-size: 12px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-submit-review {
+    padding: 10px 22px;
+    background: #00796b;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-submit-review:hover {
+    background: #00695c;
+}
+
+.btn-submit-review:disabled {
+    background: #94a3b8;
+    cursor: not-allowed;
+}
+
+/* Review List & Individual Cards */
+.reviews-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.review-item-card {
+    padding: 18px 20px;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    background: #ffffff;
+}
+
+.review-item-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+
+.reviewer-meta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.reviewer-avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1px solid #e2e8f0;
+    background: #e2e8f0;
+}
+
+.reviewer-name {
+    font-weight: 600;
+    color: #1e293b;
+    font-size: 15px;
+}
+
+.review-date {
+    font-size: 12px;
+    color: #64748b;
+    margin-top: 2px;
+}
+
+.review-item-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.btn-review-action {
+    padding: 6px 11px;
+    border-radius: 6px;
+    border: 1px solid transparent;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: 0.2s;
+}
+
+.btn-edit-review {
+    background: #f1f5f9;
+    color: #334155;
+    border-color: #cbd5e1;
+}
+
+.btn-edit-review:hover {
+    background: #e2e8f0;
+}
+
+.btn-delete-review {
+    background: #fef2f2;
+    color: #dc2626;
+    border-color: #fecaca;
+}
+
+.btn-delete-review:hover {
+    background: #fee2e2;
+}
+
+.review-item-stars {
+    color: #f59e0b;
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.review-item-stars .star-empty {
+    color: #cbd5e1;
+}
+
+.review-item-comment {
+    margin: 0;
+    color: #334155;
+    font-size: 14px;
+    line-height: 1.6;
+    white-space: pre-line;
+}
+
+/* Compact thumbnail size for review photos (click to zoom in lightbox) */
+.review-item-photo {
+    margin-top: 10px;
+}
+
+.review-item-photo img {
+    width: 60px;
+    height: 60px;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+    object-fit: cover;
+    cursor: zoom-in;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+    display: block;
+}
+
+.review-item-photo img:hover {
+    opacity: 0.9;
+    transform: scale(1.03);
+}
+
+.empty-reviews {
+    text-align: center;
+    padding: 36px 20px;
+    color: #64748b;
+}
+
+.empty-reviews i {
+    font-size: 36px;
+    color: #cbd5e1;
+    margin-bottom: 10px;
+}
+
+/* Reviews Pagination Bar */
+.reviews-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 8px;
+    flex-wrap: wrap;
+}
+
+.pagination-btn {
+    min-width: 36px;
+    height: 36px;
+    padding: 0 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #334155;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    transition: all 0.2s ease;
+}
+
+.pagination-btn:hover:not(:disabled) {
+    border-color: #00796b;
+    color: #00796b;
+    background: #f0fdfa;
+}
+
+.pagination-btn.active {
+    background: #00796b;
+    border-color: #00796b;
+    color: #ffffff;
+}
+
+.pagination-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+/* Edit Review Modal */
+.review-edit-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.55);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+    padding: 16px;
+}
+
+.review-edit-overlay.open {
+    display: flex;
+}
+
+.review-edit-dialog {
+    background: #ffffff;
+    border-radius: 12px;
+    width: 100%;
+    max-width: 520px;
+    padding: 24px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+}
+
+.review-edit-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.review-edit-header h4 {
+    margin: 0;
+    font-size: 18px;
+    color: #1e293b;
+}
+
+.btn-close-modal {
+    background: none;
+    border: none;
+    font-size: 22px;
+    color: #64748b;
+    cursor: pointer;
+}
+
+.review-edit-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.btn-cancel-modal {
+    padding: 9px 16px;
+    background: #f1f5f9;
+    color: #334155;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}

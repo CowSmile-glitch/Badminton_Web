@@ -4,17 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Owner Schedule - CourtBooker</title>
-    <!-- Fonts & Icons -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
-    <!-- Core & Page CSS -->
     <link rel="stylesheet" href="css/index.css">
     <link rel="stylesheet" href="css/venue_schedule.css">
+    <link rel="stylesheet" href="css/venue_daily_bookings.css">
 </head>
 <body style="background-color: #f8f9fa;">
 
-    <!-- UNIVERSAL NAVBAR -->
     <header class="navbar">
         <div class="logo">
             <a href="index.html" style="text-decoration: none;">
@@ -24,6 +22,7 @@
         <nav>
             <ul class="nav-links">
                 <li><a href="index.html">Home</a></li>
+                <li><a href="map.html">Map</a></li>
                 <li><a href="dashboard.html">Courts</a></li>
                 <li><a href="venues.html">Find Courts</a></li>
                 <li><a href="favorites.html">Favorites</a></li>
@@ -37,7 +36,6 @@
                     <i class="fa-solid fa-chevron-down"></i>
                 </div>
                 
-                <!-- User Avatar Dropdown Menu -->
                 <div class="dropdown-menu" id="userDropdown">
                     <a href="profile.html" class="dropdown-item">
                         <i class="fa-regular fa-user"></i>
@@ -48,10 +46,13 @@
                         <span>My Center</span>
                     </a>
                     
-                    <!-- NEW LINK: Court Schedule for Owners -->
                     <a href="venue_schedule.html" class="dropdown-item">
                         <i class="fa-solid fa-calendar-days"></i>
                         <span>Court Schedule</span>
+                    </a>
+                    <a href="owner_statistics.html" class="dropdown-item">
+                        <i class="fa-solid fa-chart-column"></i>
+                        <span>Statistics</span>
                     </a>
                     
                     <a href="my_bookings.html" class="dropdown-item">
@@ -68,7 +69,6 @@
         </div>
     </header>
 
-    <!-- MAIN CONTENT SECTION -->
     <main class="owner-schedule-container">
         
         <div class="schedule-header">
@@ -79,7 +79,6 @@
             </div>
         </div>
 
-        <!-- Legend Area -->
         <div class="schedule-legend">
             <div class="legend-item">
                 <div class="legend-box legend-available"></div>
@@ -89,22 +88,47 @@
                 <div class="legend-box legend-booked"></div>
                 <span>Booked</span>
             </div>
-            <!-- ADDED: Closed legend -->
             <div class="legend-item">
                 <div class="legend-box legend-closed"></div>
                 <span>Closed</span>
             </div>
         </div>
 
-        <!-- Matrix Render Area -->
         <div id="scheduleTableContainer">
-            <!-- JavaScript will inject the table matrix here -->
         </div>
+    <!-- DAILY CUSTOMER BOOKINGS SUMMARY -->
+<section class="daily-bookings-card" id="dailyBookingsSection">
+    <div class="daily-bookings-header">
+        <h2><i class="fa-solid fa-users-rectangle"></i> List of Players Booking the Court for the Day</h2>
+        <span class="daily-date-badge">
+            <i class="fa-regular fa-calendar"></i>
+            <span id="dailyBookingsDateLabel">--/--/----</span>
+        </span>
+    </div>
 
+    <div class="daily-bookings-table-wrap">
+        <table class="daily-bookings-table">
+            <thead>
+                <tr>
+                    <th>Customer Name</th>
+                    <th>Court &amp; Time Slot</th>
+                    <th>Booked Hours</th>
+                    <th>Total Amount</th>
+                </tr>
+            </thead>
+            <tbody id="dailyBookingsTableBody">
+                <tr>
+                    <td colspan="4" class="daily-empty-row">No bookings for this date</td>
+                </tr>
+            </tbody>
+            <tfoot id="dailyBookingsTableFoot"></tfoot>
+        </table>
+    </div>
+</section>
     </main>
 
-    <!-- JavaScript Files -->
     <script src="js/index.js"></script>
     <script src="js/venue_schedule.js"></script>
+    <script src="js/venue_daily_bookings.js"></script>
 </body>
 </html>

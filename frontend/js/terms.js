@@ -5,31 +5,35 @@ document.addEventListener("DOMContentLoaded", function() {
     const termsForm = document.getElementById('termsForm');
     const statusDiv = document.getElementById('termsStatus');
 
-    // ================= 1. FETCH TERMS & CHECK ADMIN ROLE =================
-    // Call API to check session and get user role
+    let isAdminUser = false;
+
+    // ================= 1. CHECK SESSION & ADMIN ROLE (role_id === 3 ONLY) =================
     fetch('../backend/check_session.php')
         .then(response => response.json())
         .then(sessionData => {
             if (sessionData.is_logged_in) {
-                
-                // Assuming role_id == 3 is Admin. Update this number if your Admin role_id is different (e.g., 1)
-                const isAdmin = (sessionData.role_id == 3 || sessionData.role_id == 1); 
-                
-                if (isAdmin) {
-                    // Unlock the textarea for Admin
+                // Only role_id === 3 (Admin) is allowed to edit terms
+                isAdminUser = (Number(sessionData.role_id) === 3);
+
+                if (isAdminUser) {
                     termsText.readOnly = false;
-                    termsText.style.backgroundColor = '#ffffff'; 
-                    // Show the Save button
+                    termsText.style.backgroundColor = '#ffffff';
+                    termsText.style.cursor = 'text';
                     btnSaveTerms.style.display = 'inline-block';
+                } else {
+                    // Enforce read-only mode for Customer (1) and Owner (2)
+                    termsText.readOnly = true;
+                    termsText.style.backgroundColor = '#f8fafc';
+                    termsText.style.cursor = 'default';
+                    btnSaveTerms.style.display = 'none';
                 }
             } else {
-                window.location.href = 'login.html'; // Redirect to login if not logged in
+                window.location.href = 'login.html';
             }
         })
         .catch(error => console.error('Session Error:', error));
 
     // ================= 2. FETCH EXISTING TERMS CONTENT =================
-    // You will need a simple backend file 'get_terms.php' to fetch the text from your database
     fetch('../backend/get_terms.php')
         .then(response => response.json())
         .then(data => {
@@ -48,6 +52,14 @@ document.addEventListener("DOMContentLoaded", function() {
     if (termsForm) {
         termsForm.addEventListener('submit', function(event) {
             event.preventDefault();
+
+            if (!isAdminUser) {
+                statusDiv.style.display = 'block';
+                statusDiv.className = 'status-msg msg-error';
+                statusDiv.textContent = 'Access denied. Only administrators can update the terms.';
+                setTimeout(() => { statusDiv.style.display = 'none'; }, 3000);
+                return;
+            }
             
             const formData = new FormData(this);
             const originalBtnText = btnSaveTerms.innerHTML;
@@ -55,7 +67,6 @@ document.addEventListener("DOMContentLoaded", function() {
             btnSaveTerms.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Saving...';
             btnSaveTerms.disabled = true;
 
-            // You will need a backend file 'update_terms.php' to update the text in your database
             fetch('../backend/update_terms.php', {
                 method: 'POST',
                 body: formData

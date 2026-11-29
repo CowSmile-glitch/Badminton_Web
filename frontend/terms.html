@@ -7,13 +7,11 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
-    <!-- Link shared CSS and newly separated CSS file -->
     <link rel="stylesheet" href="css/index.css">
     <link rel="stylesheet" href="css/terms.css">
 </head>
 <body class="terms-body-bg">
 
-    <!-- UNIVERSAL NAVBAR -->
     <header class="navbar">
         <div class="logo">
             <a href="index.html" style="text-decoration: none;">
@@ -23,6 +21,7 @@
         <nav>
             <ul class="nav-links">
                 <li><a href="index.html">Home</a></li>
+                <li><a href="map.html">Map</a></li>
                 <li><a href="dashboard.html">Courts</a></li>
                 <li><a href="venues.html">Find Courts</a></li>
                 <li><a href="favorites.html">Favorites</a></li>
@@ -39,15 +38,12 @@
                     <i class="fa-solid fa-chevron-down"></i>
                 </div>
                 
-                <!-- User Avatar Dropdown Menu -->
                 <div class="dropdown-menu" id="userDropdown">
-                    <!-- Profile Link -->
                     <a href="profile.html" class="dropdown-item">
                         <i class="fa-regular fa-user"></i>
                         <span>My Profile</span>
                     </a>
                     
-                    <!-- Vendor Center Link -->
                     <a href="my_venue.html" class="dropdown-item">
                         <i class="fa-solid fa-house-chimney"></i>
                         <span>My Center</span>
@@ -57,17 +53,18 @@
                         <i class="fa-solid fa-calendar-days"></i>
                         <span>Court Schedule</span>
                     </a>
+                    <a href="owner_statistics.html" class="dropdown-item">
+                        <i class="fa-solid fa-chart-column"></i>
+                        <span>Statistics</span>
+                    </a>
                     
-                    <!-- Booking History Link -->
                     <a href="my_bookings.html" class="dropdown-item">
                         <i class="fa-regular fa-calendar-check"></i>
                         <span>My Bookings</span>
                     </a>
                     
-                    <!-- Visual Divider -->
                     <div class="dropdown-divider"></div>
                     
-                    <!-- Logout Button -->
                     <a href="../backend/logout.php" class="dropdown-item logout-btn">
                         <i class="fa-solid fa-arrow-right-from-bracket"></i>
                         <span>Logout</span>
@@ -77,13 +74,10 @@
         </div>
     </header>
 
-    <!-- MAIN CONTENT -->
     <main class="terms-main-container">
         
-        <!-- Main wrapper box -->
         <div class="terms-box">
             
-            <!-- Left column: Sidebar Menu -->
             <div class="terms-sidebar">
                 <ul class="terms-sidebar-menu">
                     <li><a href="profile.html"><i class="fa-solid fa-user"></i> Personal Info</a></li>
@@ -93,7 +87,6 @@
                 </ul>
             </div>
 
-            <!-- Right column: Terms Content -->
             <div class="terms-content">
                 <h2>User Agreement</h2>
                 <p class="subtitle">Terms of Service and Policies</p>
@@ -102,11 +95,9 @@
 
                 <form id="termsForm">
                     <div class="terms-form-group">
-                        <!-- Text display box -->
                         <textarea id="termsText" name="terms_content" rows="14" class="terms-textarea" readonly>Loading terms...</textarea>
                     </div>
 
-                    <!-- Save button (Displayed by JS if user is Admin) -->
                     <button type="submit" id="btnSaveTerms" class="terms-btn-save" style="display: none;">
                         <i class="fa-solid fa-save"></i> Update Terms (Admin Only)
                     </button>
@@ -116,7 +107,6 @@
         </div>
     </main>
 
-    <!-- JavaScript Files -->
     <script src="js/index.js"></script>
     <script src="js/terms.js"></script>
 </body>

@@ -16,7 +16,7 @@ try {
     $db = new DatabaseConnection();
     $conn = $db->getConnection();
 
-    // 2. Query to get only the venues favorited by the current user
+    // 2. Query to get only the venues favorited by the current user along with aggregated review ratings
     $query = "
         SELECT 
             v.venue_id, 
@@ -26,10 +26,20 @@ try {
             v.closing_time, 
             v.cover_image_url, 
             v.status,
-            u.avatar_url AS owner_avatar 
+            u.avatar_url AS owner_avatar,
+            COALESCE(rev.average_rating, 0) AS average_rating,
+            COALESCE(rev.total_reviews, 0) AS total_reviews
         FROM favorite_venues fv
         JOIN venues v ON fv.venue_id = v.venue_id
         JOIN users u ON v.owner_id = u.user_id
+        LEFT JOIN (
+            SELECT 
+                venue_id,
+                ROUND(AVG(rating), 1) AS average_rating,
+                COUNT(review_id) AS total_reviews
+            FROM reviews
+            GROUP BY venue_id
+        ) rev ON v.venue_id = rev.venue_id
         WHERE fv.user_id = :user_id 
         ORDER BY fv.created_at DESC
     ";
