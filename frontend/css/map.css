@@ -2,8 +2,8 @@
 .map-page-layout {
     display: grid;
     grid-template-columns: 360px 1fr;
-    height: calc(100vh - 72px);
-    margin-top: 72px;
+    height: calc(100vh - 90px);
+    margin-top: 90px;
     overflow: hidden;
     background: #f8fafc;
 }

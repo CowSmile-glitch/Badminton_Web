@@ -1,0 +1,43 @@
+.venue-book-now-box {
+    margin: 16px 0 14px;
+    width: 100%;
+}
+
+.btn-my-venue-book {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: 12px 18px;
+    border-radius: 10px;
+    background: #facc15;
+    color: #1e293b !important;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    text-decoration: none !important;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(250, 204, 21, 0.32);
+    transition: transform 0.18s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    box-sizing: border-box;
+}
+
+.btn-my-venue-book:hover {
+    background: #eab308;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(234, 179, 8, 0.38);
+}
+
+.btn-my-venue-book:active {
+    transform: translateY(0);
+}
+
+.btn-my-venue-book.is-inactive {
+    background: #cbd5e1;
+    color: #475569 !important;
+    box-shadow: none;
+    cursor: not-allowed;
+    pointer-events: none;
+}

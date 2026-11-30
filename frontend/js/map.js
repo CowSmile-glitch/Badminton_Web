@@ -13,10 +13,31 @@ document.addEventListener("DOMContentLoaded", function() {
 
     // Initialize Leaflet Map
     const map = L.map('venuesMap').setView(CAN_THO_CENTER, 13);
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+
+    // Primary tile layer: Google Maps Streets (fast, crisp Vietnamese street names, no API key required)
+    const googleStreetLayer = L.tileLayer('https://{s}.google.com/vt/lyrs=m&x={x}&y={y}&z={z}', {
+        subdomains: ['mt0', 'mt1', 'mt2', 'mt3'],
+        maxZoom: 20,
+        attribution: '&copy; Google Maps'
+    });
+
+    // Fallback tile layer: Esri World Street Map (no API key required)
+    const esriLayer = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
         maxZoom: 19,
-        attribution: '&copy; OpenStreetMap contributors'
-    }).addTo(map);
+        attribution: 'Tiles &copy; Esri'
+    });
+
+    let switchedToFallback = false;
+
+    googleStreetLayer.on('tileerror', function() {
+        if (!switchedToFallback) {
+            switchedToFallback = true;
+            map.removeLayer(googleStreetLayer);
+            esriLayer.addTo(map);
+        }
+    });
+
+    googleStreetLayer.addTo(map);
 
     const markersLayer = L.layerGroup().addTo(map);
     const badmintonIcon = L.divIcon({
